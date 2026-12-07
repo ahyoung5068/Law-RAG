@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>명예훼손 판례 RAG · 사건 분석</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='25' font-size='26'%3E⚖%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./src/styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <svg class="svg-library" aria-hidden="true"><symbol id="scale" viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0L7 7zM17 7l-3 7a3 3 0 0 0 6 0l-3-7zM8 21h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+  <header class="top">
+    <div class="top-in">
+      <a class="logo" href="#input" id="homeLink"><span class="logo-icon"><svg width="26" height="26" aria-hidden="true"><use href="#scale"/></svg></span><span>명예훼손 판례 <b>RAG</b></span></a>
+      <nav aria-label="주 메뉴"><button class="nav-item on" id="newAnalysis" type="button">사건 분석</button><button class="nav-item" id="helpButton" type="button">이용 방법</button></nav>
+      <span class="status-chip" id="headerStatus" role="status"><i></i>자료 상태 확인 중</span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="inputView" class="view input-view" aria-labelledby="inputTitle">
+      <div class="hero">
+        <p class="eyebrow"><span class="mini-rule"></span> 근거를 찾아, 차이를 이해하는 법률 정보 탐색</p>
+        <h1 id="inputTitle" class="serif" tabindex="-1">내가 겪은 일,<br><span>어떤 판례와 비슷할까요?</span></h1>
+        <p class="lead">상황을 글로 남겨 주세요. 관련 판례를 찾고,<br class="desktop-break"> 내 상황과의 유사점·차이점을 원문 근거와 함께 확인합니다.</p>
+      </div>
+      <form id="analysisForm" class="card input-card" novalidate>
+        <div class="section-heading"><div><span class="step-label">01 / 사건 설명</span><h2><label for="story">어떤 일이 있었나요?</label></h2></div><button type="button" class="text-button" id="sampleButton">가상 예시 입력 <span aria-hidden="true">↗</span></button></div>
+        <p class="help">누가, 어디서, 어떤 말을 누구에게 했는지 아는 범위에서 적어 주세요.</p>
+        <textarea id="story" name="story" rows="8" placeholder="겪은 일을 자유롭게 적어 주세요. 실명·주민번호·연락처 등 불필요한 개인정보는 제외해 주세요." aria-describedby="countNote storyError privacyNote"></textarea>
+        <div class="input-meta"><span id="countNote">공백·줄바꿈 제외, 최대 1,000자</span><span id="counter"><strong id="count">0</strong> / 1,000</span></div>
+        <p id="storyError" class="field-error" role="alert" hidden></p>
+        <div id="requestError" class="notice error-notice" role="alert" hidden><span class="notice-icon" aria-hidden="true">!</span><div><strong id="errorTitle"></strong><p id="errorMessage"></p></div></div>
+        <div id="loadingNotice" class="notice loading-notice" role="status" hidden><span class="spinner" aria-hidden="true"></span><div><strong>분석 응답을 기다리고 있습니다</strong><p>창을 닫거나 취소하면 화면에 남은 내용을 지웁니다.</p></div><button class="text-button" id="cancelButton" type="button">취소</button></div>
+        <div class="form-footer"><p class="privacy-note" id="privacyNote"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/></svg>입력은 이 창에서만 유지되며 별도로 저장하지 않습니다.</p><button type="submit" class="btn-primary" id="submitButton">판례로 분석하기 <span aria-hidden="true">→</span></button></div>
+        <p class="transfer-note">분석 요청 시 입력·검색 질의·선택한 근거가 OpenAI로 전송됩니다. 입력과 답변은 별도로 저장하지 않으며, 외부 제공자의 처리·보관 조건은 서버의 비저장 정책과 별개입니다.</p>
+      </form>
+      <div class="how-grid" aria-label="결과에서 확인할 내용"><div><span>01</span><h3>사실·쟁점 분석</h3><p>서술한 내용과 미확인 사항을 구분합니다.</p></div><div><span>02</span><h3>유사 판례 비교</h3><p>관련 판례 최대 3건의 공통점과 차이점을 봅니다.</p></div><div><span>03</span><h3>원문 근거 확인</h3><p>출처와 확인 상태를 원문 링크로 대조합니다.</p></div></div>
+      <section class="data-panel" aria-labelledby="dataTitle"><div class="data-heading"><div><p class="step-label">참고자료</p><h2 id="dataTitle">등록 자료 준비 상태</h2></div><button type="button" id="refreshStatus" class="text-button">새로고침 <span aria-hidden="true">↻</span></button></div><p id="dataSummary" class="help" aria-live="polite">서버에서 등록 상태를 확인하고 있습니다.</p><div id="sourceList" class="source-list"></div><p class="small">표시되는 수치는 저장된 청크 수이며 판례 건수나 분석 정확도를 뜻하지 않습니다.</p></section>
+    </section>
+
+    <section id="resultView" class="view" aria-labelledby="resultTitle" hidden>
+      <button type="button" class="back-button" data-new>← 새 사건 입력</button>
+      <div class="page-title"><div><p class="eyebrow">내 상황과 판례의 연결</p><h1 id="resultTitle" class="serif" tabindex="-1">분석 결과</h1></div><span id="resultStatus" class="badge"></span></div>
+      <section class="card"><h2 class="muted-title">입력한 내용</h2><p id="storyOut" class="preserve-lines"></p></section>
+      <section class="card answer-panel" id="answerPanel"><div class="section-heading"><h2 id="answerMode">AI 답변</h2><span class="small" id="modelName"></span></div><p class="answer-origin" id="answerOrigin"></p><p id="answerContent" class="preserve-lines"></p></section>
+      <section class="card-dark summary-grid" id="ragSummary"><div><p class="overline">검색에 사용된 쟁점</p><h2 class="serif">결론보다, 근거를 확인하세요.</h2><div id="issueTags" class="tags"></div><p class="dark-help">판례와의 관련성은 법적 성립 가능성이나 승소 확률이 아닙니다.</p></div><div class="summary-numbers"><div><strong id="caseCount">0</strong><span>검색된 유사 판례</span></div><div><strong id="unknownCount">0</strong><span>추가 확인 사항</span></div></div></section>
+      <section class="facts-grid"><div class="card"><h2>입력에서 확인한 서술</h2><p class="small">사용자 진술이며 객관적 사실 입증을 뜻하지 않습니다.</p><ul id="factList" class="content-list"></ul></div><div class="card"><h2>검색 쟁점</h2><ul id="issueList" class="content-list"></ul></div><div class="card"><h2>미확인 사항</h2><ul id="unknownList" class="content-list"></ul></div></section>
+      <section class="card" id="caseSection"><div class="section-heading"><div><p class="step-label">판례 비교</p><h2>관련 판례 최대 3건</h2></div><span class="small">검색 순위 기준</span></div><div id="caseList" class="case-list"></div></section>
+      <div class="result-columns" id="groundSections"><section class="card"><h2>관련 법령 근거</h2><div id="lawList" class="evidence-list"></div></section><section class="card"><h2>출처 검증 결과</h2><p class="small">근거 연결의 확인 상태이며 법률적 정답 인증은 아닙니다.</p><div id="verificationList" class="evidence-list"></div></section></div>
+      <section id="limitationsPanel" class="notice limitation-notice" hidden><div><h2>결과를 읽기 전에 확인해 주세요</h2><ul id="limitationList" class="content-list"></ul></div></section>
+    </section>
+
+    <section id="detailView" class="view" aria-labelledby="detailTitle" hidden>
+      <button type="button" class="back-button" id="backToResult">← 분석 결과로</button>
+      <div class="tags"><span class="badge badge-blue" id="detailRank"></span><span class="badge">검색된 원문 자료</span></div>
+      <h1 id="detailTitle" class="serif detail-title" tabindex="-1"></h1><p id="detailMeta" class="help"></p>
+      <div class="detail-columns"><article class="card detail-body"><div class="section-heading"><h2>검색한 판례 원문 발췌</h2><span class="small">AI 생성 요약과 구분</span></div><p id="detailBody" class="preserve-lines"></p><div id="detailSource" class="source-footer"></div></article><aside class="detail-aside"><section class="card"><h2>내 상황과 비교</h2><div id="comparisonList" class="comparison-list"></div></section><section class="card-blue"><h2>이 판례의 검색 근거</h2><div id="detailEvidence" class="evidence-list"></div></section></aside></div>
+    </section>
+    <footer class="page-footer"><svg width="18" height="18" aria-hidden="true"><use href="#scale"/></svg><p>등록된 판례를 바탕으로 한 학습·시연용 참고 정보입니다.<br>법률 자문이나 판결 예측이 아니며, 실제 사건의 판단은 사실관계에 따라 달라질 수 있습니다.</p></footer>
+  </main>
+  <dialog id="helpDialog" aria-labelledby="helpTitle"><div class="dialog-heading"><h2 id="helpTitle">이용 방법</h2><button type="button" id="closeHelp" class="icon-button" aria-label="이용 방법 닫기">×</button></div><ol class="content-list"><li>개인정보를 제외한 사건 설명이나 질문을 1,000자 이내로 입력하세요.</li><li>분석 결과에서 DB 근거 답변인지 일반 AI 답변인지 구분해 읽으세요.</li><li>RAG 답변은 판례 비교와 원문 출처를 확인하세요. 일반 답변은 DB·원문으로 검증되지 않은 모델 지식입니다.</li></ol><p class="help">DB에서 관련 근거를 찾지 못하면 일반 AI 답변으로 전환합니다. 서버·AI 장애가 발생하면 답변 대신 오류를 안내합니다.</p><p class="small">새 사건 입력·취소·새로고침·화면 이탈 시 입력과 결과를 지웁니다. 결과와 상세를 오갈 때에는 같은 분석 내용을 유지합니다.</p></dialog>
+  <noscript><p class="notice">이 화면을 사용하려면 JavaScript를 켜 주세요.</p></noscript>
+</body>
+</html>

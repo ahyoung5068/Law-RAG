@@ -1,0 +1,26 @@
+{
+  "scenarios": [
+    {
+      "mode": "rag",
+      "status": 200,
+      "model": "gpt-6-luna",
+      "answer_length": 448,
+      "cases": 1,
+      "evidence": 3,
+      "comparisons": 1,
+      "seconds": 22.95
+    },
+    {
+      "mode": "general",
+      "status": 200,
+      "model": "gpt-6-luna",
+      "answer_length": 900,
+      "cases": 0,
+      "evidence": 0,
+      "comparisons": 0,
+      "seconds": 9.17
+    }
+  ],
+  "browser_errors": 0,
+  "stored_user_inputs": false
+}

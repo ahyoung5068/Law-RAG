@@ -1,0 +1,40 @@
+# 로컬 비밀값
+.env
+.env.*
+!.env.example
+
+# Python 실행 환경과 캐시
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 생성된 검색 인덱스 (원본 docs 자료는 유지)
+/data/indexes/
+
+# 로컬 브라우저 검증 산출물
+/frontend/tests/artifacts/
+
+# 인증 파일·로컬 실행 기록
+credentials.json
+auth.json
+token.json
+*.pem
+*.key
+*.p12
+*.pfx
+secrets.*
+logs/
+*.log
+uploads/
+/data/raw/
+/.aws/
+/.ssh/
+/.codex/
+
+# 로컬 개발 도구·백업·개인 대화 내보내기
+/.vscode/
+/.vibe-frame-kit-backups/
+/docs/전체-채팅-기록-*.md
+/docs/chat-history*.md
+/deliverables/**/source-cache/

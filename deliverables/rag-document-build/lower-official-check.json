@@ -1,0 +1,32 @@
+[
+  {
+    "id": "S01",
+    "status": "pending",
+    "error": "No matching full official text",
+    "source": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2022%EA%B3%A0%EB%8B%A8311"
+  },
+  {
+    "id": "S02",
+    "status": "pending",
+    "error": "No matching full official text",
+    "source": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2021%EA%B3%A0%EC%A0%95735"
+  },
+  {
+    "id": "S03",
+    "status": "pending",
+    "error": "No matching full official text",
+    "source": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2022%EA%B3%A0%EC%A0%95194"
+  },
+  {
+    "id": "S04",
+    "status": "pending",
+    "error": "No matching full official text",
+    "source": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2023%EB%82%982013990"
+  },
+  {
+    "id": "S07",
+    "status": "pending",
+    "error": "No matching full official text",
+    "source": "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2023%EB%85%B85627"
+  }
+]

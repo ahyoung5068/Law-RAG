@@ -1,0 +1,132 @@
+{
+  "status": "ready",
+  "collection": "defamation_documents-31a7134a5bdc",
+  "collection_count": 880,
+  "embedding_model": "text-embedding-3-small",
+  "embedding_dimension": 1536,
+  "chunk_max_tokens": 800,
+  "chunk_overlap_tokens": 100,
+  "files": [
+    {
+      "source": "판례_RAG.md",
+      "source_hash": "6a703299603030c0a938caa338ab5f433c9035719f40e1559b255318cf4393a4",
+      "sections": 129,
+      "chunks": 264,
+      "vectors": 264,
+      "embedded": 0,
+      "action": "unchanged",
+      "verified": true,
+      "skipped_records": 48,
+      "skipped": {
+        "98도1949": "원문 URL 없음",
+        "2004노1757": "원문 URL 없음",
+        "2004도2880": "원문 URL 없음",
+        "2005노2188": "원문 URL 없음",
+        "2005노4541": "원문 URL 없음",
+        "2005도2049": "원문 URL 없음",
+        "2007노579": "원문 URL 없음",
+        "2007도8155": "원문 URL 없음",
+        "2008도2422": "원문 URL 없음",
+        "2009노551": "원문 URL 없음",
+        "2009고단2746": "원문 URL 없음",
+        "2009노4409": "원문 URL 없음",
+        "2013노941": "원문 URL 없음",
+        "2015도11286": "원문 URL 없음",
+        "2015고정740": "원문 URL 없음",
+        "2016도9674": "원문 URL 없음",
+        "2014도15290": "원문 URL 없음",
+        "2016노2191": "원문 URL 없음",
+        "2016도15264": "원문 URL 없음",
+        "2016고정3950": "원문 URL 없음",
+        "2018노9": "원문 URL 없음",
+        "2020도5813": "원문 URL 없음",
+        "2019도12282": "원문 URL 없음",
+        "2015도12933": "원문 URL 없음",
+        "2020노70": "원문 URL 없음",
+        "2020도8336": "원문 URL 없음",
+        "2021노4485": "원문 URL 없음",
+        "2022도14571": "원문 URL 없음",
+        "2023고합389": "공식 원문 대조 대기",
+        "2025나51551": "원문 URL 없음",
+        "2025고단2300": "공식 원문 대조 대기",
+        "2025다220404": "원문 URL 없음",
+        "2026고단92": "공식 원문 대조 대기",
+        "2022도5937": "원문 URL 없음",
+        "94다25025": "rag_include=false",
+        "94다48165": "rag_include=false",
+        "95다33948": "rag_include=false",
+        "2003도6514": "rag_include=false",
+        "2008도4351": "rag_include=false",
+        "2014도3112": "rag_include=false",
+        "2015가단5324874": "rag_include=false",
+        "2018노2934": "rag_include=false",
+        "2019도7217": "rag_include=false",
+        "2022고단311": "rag_include=false",
+        "2021고정735": "rag_include=false",
+        "2022고정194": "rag_include=false",
+        "2023나2013990": "rag_include=false",
+        "2023노5627": "rag_include=false"
+      }
+    },
+    {
+      "source": "법령_RAG_형법_정보통신망법.md",
+      "source_hash": "b204b8f80b65858f9e1e3f7f4ea7f0336118f7d46ef57d1852d59e6caaa2374c",
+      "sections": 570,
+      "chunks": 616,
+      "vectors": 616,
+      "embedded": 0,
+      "action": "unchanged",
+      "verified": true,
+      "skipped_records": 0,
+      "skipped": {}
+    }
+  ],
+  "samples": [
+    {
+      "source": "판례_RAG.md",
+      "id": "129573aac83f9abd88967139ba6319faa539486698e65cfdf7047bb5346a391e",
+      "document_preview": "명예훼손·모욕 판례 RAG > 95도1473 | 대법원 · 명예훼손 > 판시사항\n\n[1] 명예훼손죄의 위법성조각사유에 대한 거증책임 및\n형사소송법 제310조의2의 적용 여부(소극)\n[2]\n형법 제310조에서의 '오로지 공공의 이익에 관한 때'의 의미 및 그 판단기준",
+      "metadata": {
+        "source": "판례_RAG.md",
+        "heading_1": "명예훼손·모욕 판례 RAG",
+        "heading_2": "95도1473 | 대법원 · 명예훼손",
+        "heading_3": "판시사항",
+        "source_url": "https://www.law.go.kr/LSW/precInfoP.do?precSeq=114354",
+        "embedding_model": "text-embedding-3-small",
+        "token_count": 154,
+        "index_version": "ac1ce6ce29003c1c8a5fa5739a28878bb8c2c787627f80e2e8c24d821e0b70b7"
+      },
+      "embedding_dimension": 1536,
+      "embedding_preview": [
+        0.060272216796875,
+        0.040924072265625,
+        -0.032989501953125,
+        0.036529541015625,
+        0.0137481689453125
+      ]
+    },
+    {
+      "source": "법령_RAG_형법_정보통신망법.md",
+      "id": "5f8c0a7b091847a43d0645999f939ac9c61e472668f50d0aa5a57072c1ee1a89",
+      "document_preview": "형법 > 조문 > 제1조(범죄의 성립과 처벌)\n\n제1조(범죄의 성립과 처벌) ① 범죄의 성립과 처벌은 행위 시의 법률에 따른다.\n② 범죄 후 법률이 변경되어 그 행위가 범죄를 구성하지 아니하게 되거나 형이 구법(舊法)보다 가벼워진 경우에는 신법(新法)에 따른다.\n③ 재판이 확정된 후 법률이 변경되어 그 행위가 범죄를 구성하지 아니하게 된 경우에는 형의 집행을 면제한다.\n[전문개정 2020. 12. 8.]",
+      "metadata": {
+        "source": "법령_RAG_형법_정보통신망법.md",
+        "heading_1": "형법",
+        "heading_2": "조문",
+        "heading_3": "제1조(범죄의 성립과 처벌)",
+        "source_url": "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=290185",
+        "embedding_model": "text-embedding-3-small",
+        "token_count": 223,
+        "index_version": "ac1ce6ce29003c1c8a5fa5739a28878bb8c2c787627f80e2e8c24d821e0b70b7"
+      },
+      "embedding_dimension": 1536,
+      "embedding_preview": [
+        -0.006206512451171875,
+        0.0489196814596653,
+        0.0603942908346653,
+        0.044158935546875,
+        0.0254364013671875
+      ]
+    }
+  ]
+}
